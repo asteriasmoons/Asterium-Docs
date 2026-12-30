@@ -400,10 +400,9 @@
 }
 
 @font-face {
-  font-family: "Astromeda";
-  src: url("/fonts/Astromeda.woff2") format("woff2");
+  font-family: "Impana Rounded";
+  src: url("/fonts/ImpanaRounded-ExtrudeRightDemo.otf") format("opentype");
   font-display: swap;
-  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
 }
 
 @font-face {
@@ -503,7 +502,7 @@
 
   --font-display: "Cosmo Corner", "Hachi Maru Pop", sans-serif;
   --font-kicker: "Donuts Chocolate", "Hachi Maru Pop", sans-serif;
-  --font-h3: "Astromeda", "Hachi Maru Pop", sans-serif;
+  --font-h3: "Impana Rounded", "Hachi Maru Pop", sans-serif;
   --font-h4: "The Macksen", "Hachi Maru Pop", sans-serif;
   --font-heading: "Simply Rounded", "Hachi Maru Pop", sans-serif;
   --font-body: "Hachi Maru Pop", sans-serif;
