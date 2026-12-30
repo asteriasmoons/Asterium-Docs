@@ -1,0 +1,550 @@
+---
+import DocsLayout from "../layouts/DocsLayout.astro";
+
+interface Shortcut {
+  icon: string;
+  name: string;
+  description: string;
+  href: string;
+}
+
+interface Collection {
+  id: string;
+  title: string;
+  shortcuts: Shortcut[];
+}
+
+// Fill in each href with an iCloud share URL or a site-relative .shortcut file URL.
+const collections: Collection[] = [
+  {
+    id: "shortcut-utilities",
+    title: "Shortcut Utilities",
+    shortcuts: [
+      {
+        icon: "ActionCount",
+        name: "Action Count",
+        description: "Count the actions in a shortcut.",
+        href: "",
+      },
+      {
+        icon: "ShortcutIconGenerator",
+        name: "Shortcut Icon Generator",
+        description: "Make custom artwork for your shortcut icons.",
+        href: "",
+      },
+      {
+        icon: "AssetDuplicationFinder",
+        name: "Asset Duplication Finder",
+        description: "Find duplicate assets in your collection.",
+        href: "",
+      },
+      {
+        icon: "XCodeAssetImport",
+        name: "Xcode Asset Import",
+        description: "Prepare image assets for import into Xcode.",
+        href: "",
+      },
+    ],
+  },
+  {
+    id: "developer-tools",
+    title: "Developer Tools",
+    shortcuts: [
+      {
+        icon: "Base64Tools",
+        name: "Base64 Tools",
+        description: "Encode and decode Base64 data.",
+        href: "",
+      },
+      {
+        icon: "ComputerStorageDashboard",
+        name: "Computer Storage Dashboard",
+        description: "See how storage is used on your computer.",
+        href: "",
+      },
+      {
+        icon: "DiscordPoster",
+        name: "Discord Poster",
+        description: "Send a post to Discord from Shortcuts.",
+        href: "",
+      },
+      {
+        icon: "PowerActions",
+        name: "Power Actions",
+        description: "Keep system power actions in one place.",
+        href: "",
+      },
+      {
+        icon: "RepoKitDashboard",
+        name: "RepoKit Dashboard",
+        description: "View and work with your repositories.",
+        href: "",
+      },
+      {
+        icon: "StrongPasswordGenerator",
+        name: "Strong Password Generator",
+        description: "Generate a strong password on demand.",
+        href: "",
+      },
+    ],
+  },
+  {
+    id: "books-and-words",
+    title: "Books & Words",
+    shortcuts: [
+      {
+        icon: "BookDashboard",
+        name: "Book Dashboard",
+        description: "See your reading activity in one place.",
+        href: "",
+      },
+      {
+        icon: "Bookshelves",
+        name: "Bookshelves",
+        description: "Organize your books into shelves.",
+        href: "",
+      },
+      {
+        icon: "DailyWord",
+        name: "Daily Word",
+        description: "Discover a word for the day.",
+        href: "",
+      },
+      {
+        icon: "GuessTheWord",
+        name: "Guess the Word",
+        description: "Play a word-guessing game.",
+        href: "",
+      },
+      {
+        icon: "MiniDictionary",
+        name: "Mini Dictionary",
+        description: "Look up a word and its meaning.",
+        href: "",
+      },
+      {
+        icon: "TextAnalysisStudio",
+        name: "Text Analysis Studio",
+        description: "Explore counts and other details about a piece of text.",
+        href: "",
+      },
+      {
+        icon: "WordKit",
+        name: "WordKit",
+        description: "Keep everyday word tools together.",
+        href: "",
+      },
+    ],
+  },
+  {
+    id: "everyday",
+    title: "Everyday Tools",
+    shortcuts: [
+      {
+        icon: "AstrologyDashboard",
+        name: "Astrology Dashboard",
+        description: "Open a dashboard for astrology information and tools.",
+        href: "",
+      },
+      {
+        icon: "HabitTrackerV2",
+        name: "Habit Tracker V2",
+        description: "Log habits and follow your progress over time.",
+        href: "",
+      },
+      {
+        icon: "Pastebank",
+        name: "Pastebank",
+        description: "Save text snippets for easy reuse.",
+        href: "",
+      },
+    ],
+  },
+];
+
+const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
+const heroIcons = ["ShortcutIconGenerator", "RepoKitDashboard", "WordKit", "AstrologyDashboard"];
+---
+
+<DocsLayout
+  title="Shortcuts Studio"
+  description="Browse Asterium Labs’ public gallery of downloadable Apple Shortcuts for development, design, reading, and everyday tasks."
+>
+  <div class="studio">
+    <header class="studio-hero">
+      <div class="studio-intro">
+        <h1>Shortcuts <span>Studio</span></h1>
+        <p>
+          Welcome to my public Apple Shortcuts gallery. Anyone can browse the collection
+          and download a shortcut once its link is available.
+        </p>
+        <div class="studio-actions">
+          <a class="browse-link" href="#shortcut-gallery">Browse shortcuts <span aria-hidden="true">↓</span></a>
+          <a class="help-link" href="#how-to-install">How to install</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        {heroIcons.map((icon) => (
+          <img src={thumb(icon)} alt="" width="320" height="320" decoding="async" />
+        ))}
+      </div>
+    </header>
+
+    <section class="studio-gallery" aria-labelledby="shortcut-gallery">
+      <div class="gallery-header">
+        <h2 id="shortcut-gallery">Shortcut Gallery</h2>
+        <nav class="collection-nav" aria-label="Shortcut categories">
+          {collections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+        </nav>
+      </div>
+
+      {collections.map(({ id, title, shortcuts }) => (
+        <section class="collection" aria-labelledby={id}>
+          <h3 id={id}>{title}</h3>
+          <div class="shortcut-grid">
+            {shortcuts.map(({ icon, name, description, href }) => {
+              const Card = href ? "a" : "article";
+              const fileDownload = href?.startsWith("/") && href.endsWith(".shortcut");
+              const action = fileDownload ? "Download shortcut" : "Get shortcut";
+              return (
+                <Card
+                  class="shortcut-card"
+                  href={href}
+                  download={fileDownload || undefined}
+                  aria-labelledby={`name-${icon}${href ? ` action-${icon}` : ""}`}
+                >
+                  <img src={thumb(icon)} alt="" width="320" height="320" loading="lazy" decoding="async" />
+                  <h4 id={`name-${icon}`}>{name}</h4>
+                  <p>{description}</p>
+                  {href ? (
+                    <span class="shortcut-action" id={`action-${icon}`}>
+                      {action} <span aria-hidden="true">{fileDownload ? "↓" : "↗"}</span>
+                    </span>
+                  ) : (
+                    <span class="shortcut-status">Link pending</span>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section class="install-guide" aria-labelledby="how-to-install">
+      <h2 id="how-to-install">How to install</h2>
+      <ol>
+        <li>On your Apple device, tap the icon or card for an available shortcut.</li>
+        <li>Choose <strong>Get Shortcut</strong> on the share page, or open the downloaded file in Shortcuts.</li>
+        <li>Review the actions and choose <strong>Add Shortcut</strong> to save it to your library.</li>
+      </ol>
+    </section>
+  </div>
+</DocsLayout>
+
+<style>
+  .studio {
+    padding-bottom: 1.5rem;
+  }
+
+  .studio-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(1rem, 5vw, 3.5rem);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.5rem;
+    background: var(--surface-standard);
+    box-shadow: var(--glass-shadow-soft);
+  }
+
+  .studio h1,
+  .studio h2,
+  .studio h3,
+  .studio h4 {
+    margin: 0;
+    padding: 0;
+  }
+
+  .studio h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .studio h1 span {
+    display: block;
+    color: var(--accent-cyan);
+  }
+
+  .studio-intro p {
+    max-width: 38ch;
+    margin: 1.25rem 0 1.5rem;
+    color: var(--color-text);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.65;
+  }
+
+  .studio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.15rem;
+    font-family: var(--font-heading);
+  }
+
+  .browse-link,
+  .help-link,
+  .collection-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .browse-link {
+    gap: 0.65rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .browse-link:hover {
+    background: var(--color-accent-bright);
+    color: var(--color-bg);
+    opacity: 1;
+  }
+
+  .browse-link span,
+  .shortcut-action span {
+    font-family: system-ui, sans-serif;
+  }
+
+  .help-link {
+    color: var(--accent-blue);
+  }
+
+  .hero-art {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.4rem, 1.2vw, 0.85rem);
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+
+  .hero-art img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 23%;
+  }
+
+  .hero-art img:nth-child(odd) {
+    margin-top: 0.9rem;
+  }
+
+  .hero-art img:nth-child(even) {
+    animation: icon-settle 650ms ease-out both;
+  }
+
+  .hero-art img:nth-child(4) {
+    animation-delay: 130ms;
+  }
+
+  @keyframes icon-settle {
+    from { transform: translateY(0.6rem) rotate(3deg); }
+    to { transform: translateY(0) rotate(0); }
+  }
+
+  .studio-gallery {
+    margin-top: clamp(2rem, 6vw, 4rem);
+  }
+
+  .gallery-header {
+    display: grid;
+    gap: 0.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .studio h2 {
+    width: fit-content;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .collection-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .collection-nav a {
+    padding: 0.25rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    color: var(--color-text);
+    font: 0.9rem/1.15 var(--font-heading);
+  }
+
+  .collection-nav a:hover,
+  .collection-nav a:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .collection {
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .studio h2,
+  .studio h3 {
+    scroll-margin-top: 5rem;
+  }
+
+  .studio h3 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-kicker);
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    line-height: 1.12;
+  }
+
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .shortcut-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: clamp(0.85rem, 2vw, 1.2rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--surface-standard);
+    color: var(--color-text);
+  }
+
+  .shortcut-card img {
+    width: clamp(4.5rem, 10vw, 7rem);
+    border-radius: 23%;
+  }
+
+  .shortcut-card h4 {
+    font: 1.18rem/1.16 var(--font-heading);
+    overflow-wrap: break-word;
+  }
+
+  .shortcut-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .shortcut-status,
+  .shortcut-action {
+    margin-top: auto;
+    padding-top: 0.15rem;
+    font: 0.82rem/1.25 var(--font-heading);
+  }
+
+  .shortcut-status {
+    color: var(--color-text-subtle);
+  }
+
+  a.shortcut-card {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  a.shortcut-card:hover,
+  a.shortcut-card:focus-visible {
+    border-color: var(--color-accent);
+    background: var(--surface-raised);
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  a.shortcut-card img {
+    transition: transform 180ms ease;
+  }
+
+  a.shortcut-card:hover img,
+  a.shortcut-card:focus-visible img {
+    transform: translateY(-0.2rem);
+  }
+
+  .shortcut-action {
+    color: var(--color-accent);
+  }
+
+  .install-guide {
+    margin-top: clamp(2rem, 6vw, 4rem);
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--surface-standard);
+  }
+
+  .install-guide ol {
+    margin: 0.85rem 0 0;
+    padding-inline-start: 1.5rem;
+    color: var(--color-text);
+  }
+
+  .install-guide li + li {
+    margin-top: 0.45rem;
+  }
+
+  @media (max-width: 920px) {
+    .shortcut-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .studio-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-inline: 0;
+    }
+
+    .shortcut-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .studio h1 {
+      font-size: 2.15rem;
+    }
+
+    .shortcut-card h4 {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-art img,
+    .hero-art img:nth-child(even),
+    a.shortcut-card,
+    a.shortcut-card img {
+      animation: none;
+      transition: none;
+    }
+
+    a.shortcut-card:hover img,
+    a.shortcut-card:focus-visible img {
+      transform: none;
+    }
+  }
+</style>
