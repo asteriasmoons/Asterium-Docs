@@ -12,11 +12,11 @@ interface Props {
 }
 
 const {
-  title = "Vox Docs",
-  description = "Documentation for the Vox iOS/iPadOS apps.",
+  title = "Asterium Labs Documentation",
+  description = "Documentation for Asterium Labs apps on iOS and iPadOS.",
   canonicalURL,
   image,
-  siteName = "Voxiverse",
+  siteName = "Asterium Labs",
   type = "website",
   structuredData,
 } = Astro.props;
@@ -51,6 +51,7 @@ const {
     <title>{title}</title>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
 
   <body>
@@ -59,7 +60,7 @@ const {
     </div>
     <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-title">Voxiverse</p>
+    <p class="footer-title">Asterium Labs</p>
     <p class="footer-subtle">
       Built with care, intention, and a little bit of magic.
     </p>

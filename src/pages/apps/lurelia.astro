@@ -475,7 +475,7 @@ const lureliaGalleryImages = [
 
       <p>
         Learn more about Lurelia, report a problem, share an idea, or reach out
-        directly through Voxiverse Support.
+        directly through Asterium Labs Support.
       </p>
 
       <div class="cta-grid">
@@ -493,7 +493,7 @@ const lureliaGalleryImages = [
         <a href="/github" class="cta-card">
           <span class="cta-kicker">Ideas & Discussions</span>
 
-          <h2>Voxiverse on GitHub</h2>
+          <h2>Asterium Labs on GitHub</h2>
 
           <span class="cta-button">Open GitHub</span>
         </a>
@@ -743,7 +743,7 @@ const lureliaGalleryImages = [
   }
 
   .primary-button {
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
   }
 
   .secondary-button {
@@ -751,10 +751,15 @@ const lureliaGalleryImages = [
     color: var(--color-text) !important;
   }
 
+  .secondary-button:hover,
+  .secondary-button:active {
+    background: var(--surface-hover) !important;
+  }
+
   .primary-button:hover,
   .secondary-button:hover {
     transform: translateY(-3px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
   }
 
   .hero-showcase {
@@ -804,7 +809,7 @@ const lureliaGalleryImages = [
     width: 72%;
     height: 100%;
     border-radius: inherit;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     animation: pulse-width 3s ease-in-out infinite;
   }
 
@@ -1041,8 +1046,8 @@ const lureliaGalleryImages = [
   }
 
   .gallery-button:hover {
-    background: #2a2733;
-    border-color: var(--accent-periwinkle);
+    background: var(--surface-hover);
+    border-color: var(--color-accent);
     transform: translateY(-2px);
   }
 
@@ -1090,7 +1095,7 @@ const lureliaGalleryImages = [
     width: 0;
     height: 100%;
     border-radius: inherit;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     transition: width 0.35s ease;
   }
 
@@ -1113,7 +1118,7 @@ const lureliaGalleryImages = [
 
   .feature-card:hover {
     transform: translateY(-5px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
     background: var(--surface-raised);
   }
 
@@ -1145,7 +1150,7 @@ const lureliaGalleryImages = [
     border-radius: 999px;
     background: var(--surface-raised);
     font-size: 0.82rem;
-    color: var(--accent-mint);
+    color: var(--accent-blue);
   }
 
   .planning-preview {
@@ -1180,12 +1185,7 @@ const lureliaGalleryImages = [
     right: 12.5%;
     height: 3px;
     border-radius: 999px;
-    background: linear-gradient(
-      90deg,
-      var(--accent-periwinkle),
-      var(--accent-periwinkle),
-      var(--accent-mint)
-    );
+    background: var(--color-accent);
   }
 
   .timeline-point {
@@ -1194,7 +1194,7 @@ const lureliaGalleryImages = [
     display: grid;
     justify-items: center;
     gap: 0.4rem;
-    color: var(--accent-periwinkle);
+    color: var(--color-accent);
     font-size: 0.72rem;
   }
 
@@ -1213,19 +1213,15 @@ const lureliaGalleryImages = [
   .timeline-point::after {
     content: "";
     grid-row: 3;
-    width: 2px;
+    width: 0;
     height: 25px;
-    background: repeating-linear-gradient(
-      to bottom,
-      currentColor 0 5px,
-      transparent 5px 10px
-    );
+    border-inline-start: 2px dashed currentColor;
   }
 
-  .timeline-point-one { color: var(--accent-periwinkle); }
-  .timeline-point-two { color: var(--accent-periwinkle); }
-  .timeline-point-three { color: var(--accent-mint); }
-  .timeline-point-four { color: var(--accent-mint); }
+  .timeline-point-one { color: var(--color-accent); }
+  .timeline-point-two { color: var(--color-accent); }
+  .timeline-point-three { color: var(--accent-blue); }
+  .timeline-point-four { color: var(--accent-blue); }
 
   .timeline-point span {
     grid-row: 1;
@@ -1248,15 +1244,15 @@ const lureliaGalleryImages = [
   }
 
   .planning-column-one {
-    border-color: var(--accent-butter-yellow);
-  }
-
-  .planning-column-two {
     border-color: var(--accent-periwinkle);
   }
 
+  .planning-column-two {
+    border-color: var(--color-accent);
+  }
+
   .planning-column-three {
-    border-color: var(--accent-mint);
+    border-color: var(--accent-blue);
   }
 
   .planning-column-label {
@@ -1276,15 +1272,15 @@ const lureliaGalleryImages = [
   }
 
   .planning-task-yellow {
-    background: var(--accent-butter-yellow);
-  }
-
-  .planning-task-periwinkle {
     background: var(--accent-periwinkle);
   }
 
+  .planning-task-periwinkle {
+    background: var(--color-accent);
+  }
+
   .planning-task-green {
-    background: var(--accent-mint);
+    background: var(--accent-blue);
   }
 
   .reader-meta {
@@ -1423,7 +1419,7 @@ const lureliaGalleryImages = [
 
   .cta-card:hover {
     transform: translateY(-4px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
     background: var(--surface-raised);
   }
 
@@ -1448,19 +1444,19 @@ const lureliaGalleryImages = [
     min-height: 44px;
     margin-top: 1rem;
     padding: 0.72rem 1rem;
-    border: 1px solid rgba(242, 239, 231, 0.12);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 12px;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     color: var(--color-bg);
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     box-shadow:
-      0 10px 0 #5f58b8,
+      0 10px 0 var(--color-accent-base),
       0 16px 22px rgba(0, 0, 0, 0.42),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 -6px 12px rgba(18, 8, 54, 0.42);
+      inset 0 -6px 12px var(--color-inset-shade);
   }
 
   .reveal {

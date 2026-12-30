@@ -5,18 +5,18 @@ import GradientDivider from "../components/GradientDivider.astro";
 
 <DocsLayout
   title="GitHub Community"
-  description="Report bugs, request features, and join community discussions for every Vox app."
+  description="Report bugs, request features, and join community discussions for every Asterium Labs app."
 >
   <main class="github-page">
     <section class="hero">
-      <p class="eyebrow">Vox Apps on GitHub</p>
+      <p class="eyebrow">Asterium Labs on GitHub</p>
       <h1 class="hero-title">
         Report bugs, share ideas, and join the discussion.
       </h1>
       <p class="hero-text">
         GitHub is the shared community hub for reporting problems, suggesting
         improvements, asking questions, and helping shape the future of every
-        app in the Voxiverse.
+        app in the Asterium Labs ecosystem.
       </p>
 
       <div class="hero-actions" aria-label="GitHub page shortcuts">
@@ -40,7 +40,7 @@ import GradientDivider from "../components/GradientDivider.astro";
         <p class="eyebrow">Bug Reports</p>
         <h2 id="bug-reports-title">Report a problem with an app</h2>
         <p>
-          Each Vox app has its own dedicated bug-report issue on GitHub. Use the
+          Each Asterium Labs app has its own dedicated bug-report issue on GitHub. Use the
           menu below to choose the app experiencing the problem, then leave a
           comment on that app’s bug-report issue with the details of what went
           wrong.
@@ -135,8 +135,8 @@ import GradientDivider from "../components/GradientDivider.astro";
         <p class="eyebrow">Community Discussions</p>
         <h2 id="discussions-title">Join a shared discussion thread</h2>
         <p>
-          All discussion threads for every Vox app are hosted together inside
-          the Vox Apps website repository rather than being separated across
+          All discussion threads for every Asterium Labs app are hosted together inside
+          the Asterium Labs website repository rather than being separated across
           each individual app repository. This creates one central place for
           community conversations, feedback, questions, feature planning, and
           app ideas.
@@ -193,7 +193,7 @@ import GradientDivider from "../components/GradientDivider.astro";
       <p>
         Whether you found a small visual problem, have a question, or imagined
         an entirely new feature, your contribution is welcome. Thank you for
-        helping improve the Voxiverse.
+        helping improve the Asterium Labs ecosystem.
       </p>
     </section>
   </main>
@@ -260,7 +260,7 @@ import GradientDivider from "../components/GradientDivider.astro";
   }
 
   .primary-button {
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
   }
 
   .secondary-button {
@@ -271,7 +271,7 @@ import GradientDivider from "../components/GradientDivider.astro";
   .primary-button:hover,
   .secondary-button:hover {
     transform: translateY(-2px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
   }
 
   .content-section {
@@ -419,8 +419,8 @@ import GradientDivider from "../components/GradientDivider.astro";
 
   .app-link:hover {
     transform: translateY(-2px);
-    background: #2A2733;
-    border-color: var(--accent-periwinkle);
+    background: var(--surface-hover);
+    border-color: var(--color-accent);
   }
 
   .discussion-grid {
@@ -448,7 +448,7 @@ import GradientDivider from "../components/GradientDivider.astro";
 
   .discussion-card:hover {
     transform: translateY(-3px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
     background: var(--surface-raised);
   }
 
@@ -486,7 +486,7 @@ import GradientDivider from "../components/GradientDivider.astro";
     padding: 0.7rem 1rem;
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     color: var(--color-bg);
     font-family: var(--font-heading);
     font-weight: 900;
@@ -496,7 +496,7 @@ import GradientDivider from "../components/GradientDivider.astro";
 
   .discussion-link:hover {
     transform: translateY(-2px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
   }
 
   .footer-note {
@@ -588,20 +588,20 @@ import GradientDivider from "../components/GradientDivider.astro";
       0 4px 0 var(--surface-raised),
       0 8px 14px rgba(0, 0, 0, 0.34),
       inset 0 1px 0 rgba(255, 255, 255, 0.24),
-      inset 0 -6px 12px rgba(14, 13, 18, 0.16) !important;
+      inset 0 -6px 12px var(--color-inset-shade) !important;
   }
   .github-page .raised-button:hover {
     box-shadow:
       0 5px 0 var(--surface-raised),
       0 10px 16px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.26),
-      inset 0 -6px 12px rgba(14, 13, 18, 0.14) !important;
+      inset 0 -6px 12px var(--color-inset-shade) !important;
   }
   .github-page .raised-button:active {
     box-shadow:
       0 2px 0 var(--surface-raised),
       0 6px 10px rgba(0, 0, 0, 0.34),
-      inset 0 2px 8px rgba(14, 13, 18, 0.22) !important;
+      inset 0 2px 8px var(--color-inset-shade) !important;
   }
 
   /* Tighten shared divider spacing on this page only */

@@ -47,8 +47,8 @@ import astroLogo from '../assets/astro.svg';
 	#container {
 		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
 		height: 100%;
-		background: #0E0D12;
-		color: #F2EFE7;
+		background: var(--color-bg);
+		color: var(--color-text);
 	}
 
 	main {
@@ -79,13 +79,13 @@ import astroLogo from '../assets/astro.svg';
 		display: flex;
 		align-items: center;
 		padding: 10px 12px;
-		color: #F2EFE7;
+		color: var(--color-text);
 		text-decoration: none;
 		transition: color 0.2s;
 	}
 
 	#links a:hover {
-		color: #8B82F6;
+		color: var(--color-accent);
 	}
 
 	#links a svg {
@@ -94,16 +94,16 @@ import astroLogo from '../assets/astro.svg';
 	}
 
 	#links a.button {
-		color: #0E0D12;
-		background: #8B82F6;
+		color: var(--color-bg);
+		background: var(--color-accent);
 		box-shadow:
-			inset 0 0 0 1px rgba(242, 239, 231, 0.12),
+			inset 0 0 0 1px var(--color-border-subtle),
 			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
 		border-radius: 10px;
 	}
 
 	#links a.button:hover {
-		color: #0E0D12;
+		color: var(--color-bg);
 		box-shadow: none;
 	}
 
@@ -112,19 +112,19 @@ import astroLogo from '../assets/astro.svg';
 			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
 			monospace;
 		font-weight: normal;
-		color: #80C6A5;
+		color: var(--heading-small);
 		margin: 0;
 	}
 
 	h2 {
 		margin: 0 0 1em;
 		font-weight: normal;
-		color: #73C6E8;
+		color: var(--heading-section);
 		font-size: 20px;
 	}
 
 	p {
-		color: #AAA5B4;
+		color: var(--color-text-muted);
 		font-size: 16px;
 		line-height: 24px;
 		letter-spacing: -0.006em;
@@ -133,17 +133,17 @@ import astroLogo from '../assets/astro.svg';
 
 	code {
 		display: inline-block;
-		background: #22202A;
+		background: var(--surface-raised);
 		border-radius: 8px;
-		border: 1px solid rgba(242, 239, 231, 0.11);
+		border: 1px solid var(--color-border-subtle);
 		padding: 6px 8px;
 	}
 
 	.box {
 		padding: 16px;
-		background: #19171F;
+		background: var(--surface-standard);
 		border-radius: 16px;
-		border: 1px solid rgba(242, 239, 231, 0.11);
+		border: 1px solid var(--color-border-subtle);
 	}
 
 		#news {
@@ -156,7 +156,7 @@ import astroLogo from '../assets/astro.svg';
 		}
 
 	#news:hover {
-		background: #22202A;
+		background: var(--surface-raised);
 	}
 
 	@media screen and (max-height: 368px) {

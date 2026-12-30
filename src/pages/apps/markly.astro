@@ -450,7 +450,7 @@ const marklyGalleryImages = [
 
       <p>
         Learn more about Markly, report a problem, share an idea, or reach out
-        directly through Voxiverse Support.
+        directly through Asterium Labs Support.
       </p>
 
       <div class="cta-grid">
@@ -468,7 +468,7 @@ const marklyGalleryImages = [
         <a href="/github" class="cta-card">
           <span class="cta-kicker">Ideas & Discussions</span>
 
-          <h2>Voxiverse on GitHub</h2>
+          <h2>Asterium Labs on GitHub</h2>
 
           <span class="cta-button">Open GitHub</span>
         </a>
@@ -718,7 +718,7 @@ const marklyGalleryImages = [
   }
 
   .primary-button {
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
   }
 
   .secondary-button {
@@ -726,10 +726,15 @@ const marklyGalleryImages = [
     color: var(--color-text) !important;
   }
 
+  .secondary-button:hover,
+  .secondary-button:active {
+    background: var(--surface-hover) !important;
+  }
+
   .primary-button:hover,
   .secondary-button:hover {
     transform: translateY(-3px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
   }
 
   .hero-showcase {
@@ -779,7 +784,7 @@ const marklyGalleryImages = [
     width: 72%;
     height: 100%;
     border-radius: inherit;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     animation: pulse-width 3s ease-in-out infinite;
   }
 
@@ -1016,8 +1021,8 @@ const marklyGalleryImages = [
   }
 
   .gallery-button:hover {
-    background: #2a2733;
-    border-color: var(--accent-periwinkle);
+    background: var(--surface-hover);
+    border-color: var(--color-accent);
     transform: translateY(-2px);
   }
 
@@ -1065,7 +1070,7 @@ const marklyGalleryImages = [
     width: 0;
     height: 100%;
     border-radius: inherit;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     transition: width 0.35s ease;
   }
 
@@ -1088,7 +1093,7 @@ const marklyGalleryImages = [
 
   .feature-card:hover {
     transform: translateY(-5px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
     background: var(--surface-raised);
   }
 
@@ -1120,7 +1125,7 @@ const marklyGalleryImages = [
     border-radius: 999px;
     background: var(--surface-raised);
     font-size: 0.82rem;
-    color: var(--accent-mint);
+    color: var(--accent-blue);
   }
 
   .reader-preview {
@@ -1150,7 +1155,7 @@ const marklyGalleryImages = [
     display: block;
     width: 68%;
     height: 100%;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
   }
 
   .reader-meta {
@@ -1289,7 +1294,7 @@ const marklyGalleryImages = [
 
   .cta-card:hover {
     transform: translateY(-4px);
-    border-color: var(--accent-periwinkle);
+    border-color: var(--color-accent);
     background: var(--surface-raised);
   }
 
@@ -1314,19 +1319,19 @@ const marklyGalleryImages = [
     min-height: 44px;
     margin-top: 1rem;
     padding: 0.72rem 1rem;
-    border: 1px solid rgba(242, 239, 231, 0.12);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 12px;
-    background: var(--accent-periwinkle);
+    background: var(--color-accent);
     color: var(--color-bg);
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     box-shadow:
-      0 10px 0 #5f58b8,
+      0 10px 0 var(--color-accent-base),
       0 16px 22px rgba(0, 0, 0, 0.42),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 -6px 12px rgba(18, 8, 54, 0.42);
+      inset 0 -6px 12px var(--color-inset-shade);
   }
 
   .reveal {
