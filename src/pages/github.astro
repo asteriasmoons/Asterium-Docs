@@ -407,13 +407,19 @@ import GradientDivider from "../components/GradientDivider.astro";
       background 0.18s ease;
   }
 
-  .app-link span:first-child {
-    font-weight: 800;
+  .app-link > span:first-child {
+    font-family: var(--font-kicker);
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1.15;
     color: var(--heading-small);
   }
 
-  .app-link span:last-child {
-    font-size: 0.82rem;
+  .app-link > span:last-child {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
     color: var(--text-muted);
   }
 
@@ -609,11 +615,10 @@ import GradientDivider from "../components/GradientDivider.astro";
     margin: 0.5rem 0 !important;
   }
 
-  /* Use the page heading font on every GitHub-page button/control */
+  /* Use the kicker font on action buttons. */
   .github-page .primary-button,
   .github-page .secondary-button,
-  .github-page .discussion-link,
-  .github-page .app-link {
+  .github-page .discussion-link {
     font-family: var(--font-kicker) !important;
     font-weight: 900;
   }
