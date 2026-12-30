@@ -65,7 +65,9 @@ import DotDivider from "../components/DotDivider.astro";
 
       <div class="app-support-grid">
         <article class="app-support-card">
-          <p class="app-kicker">Health & Wellbeing</p>
+          <p class="app-kicker">
+            Health <span class="app-kicker-separator" aria-hidden="true">•</span> Wellbeing
+          </p>
           <h3>Lunixia</h3>
           <p>
             Health tracking, mental health support, wellbeing tools,
@@ -74,7 +76,9 @@ import DotDivider from "../components/DotDivider.astro";
         </article>
 
         <article class="app-support-card">
-          <p class="app-kicker">Time & Progress</p>
+          <p class="app-kicker">
+            Time <span class="app-kicker-separator" aria-hidden="true">•</span> Progress
+          </p>
           <h3>Lurelia</h3>
           <p>
             Reminders, routines, habits, journeys, time planning, and a points
@@ -92,7 +96,9 @@ import DotDivider from "../components/DotDivider.astro";
         </article>
 
         <article class="app-support-card">
-          <p class="app-kicker">Bookmarks & Links</p>
+          <p class="app-kicker">
+            Bookmarks <span class="app-kicker-separator" aria-hidden="true">•</span> Links
+          </p>
           <h3>Markly</h3>
           <p>
             Save, organize, and manage links, bookmarks, collections, tags, notes,
@@ -548,6 +554,23 @@ import DotDivider from "../components/DotDivider.astro";
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  .app-support-card {
+    padding-block: 1.15rem;
+  }
+
+  .app-support-card > p {
+    margin-block: 0;
+  }
+
+  .app-support-card > h3 {
+    margin-block: 0.375rem 0.5rem;
+  }
+
+  .app-kicker-separator {
+    font: 0.5em/1 system-ui, sans-serif;
+    vertical-align: middle;
   }
 
   .app-support-card h3,
