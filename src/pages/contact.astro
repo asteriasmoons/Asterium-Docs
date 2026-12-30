@@ -782,10 +782,18 @@ import DotDivider from "../components/DotDivider.astro";
 
   @media (max-width: 680px) {
     .hero {
-      padding-block: 0 0.75rem;
+      padding-block: 0;
     }
 
     .hero > .eyebrow {
+      margin-top: 0;
+    }
+
+    .hero + :global(.dot-divider) {
+      margin-block: 1.25rem 1rem;
+    }
+
+    .support-intro {
       margin-top: 0;
     }
   }
