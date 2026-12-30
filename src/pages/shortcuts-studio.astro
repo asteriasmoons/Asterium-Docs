@@ -232,8 +232,8 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
       <h2 id="how-to-install">How to install</h2>
       <ol>
         <li>On your Apple device, tap a shortcut icon and choose <strong>Install Shortcut</strong>.</li>
-        <li>Choose <strong>Get Shortcut</strong> on the share page, or open the downloaded file in Shortcuts.</li>
-        <li>Review the actions and choose <strong>Add Shortcut</strong> to save it to your library.</li>
+        <li>If you land on the iCloud share page, choose <strong>Get Shortcut</strong>. For a downloaded file, open it in Shortcuts.</li>
+        <li>Review the actions in Shortcuts and choose <strong>Add Shortcut</strong> to save it to your library.</li>
       </ol>
     </section>
 
@@ -251,6 +251,9 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
     {shortcuts.map(({ icon, name, category, description, features, href, requirements, version, size, updated, actions }) => {
       const categoryLabel = categories.find(({ id }) => id === category)?.label;
       const fileDownload = /^\/(?!\/).+\.shortcut(?:[?#]|$)/i.test(href);
+      const shareId = href.match(/^https:\/\/(?:www\.)?icloud\.com\/shortcuts\/([a-f0-9]{32})\/?(?:[?#]|$)/i)?.[1];
+      // Match the app handoff used by Apple's iCloud share page.
+      const appUrl = shareId ? `workflow://shortcuts/${shareId}` : undefined;
       const details = [
         { label: "Size", value: size },
         { label: "Updated", value: updated },
@@ -303,16 +306,13 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
 
           <div class="dialog-actions">
             {href ? (
-              <a class="install-link" href={href} download={fileDownload || undefined}>
+              <a class="install-link" href={href} data-shortcuts-url={appUrl} download={fileDownload || undefined}>
                 Install Shortcut
               </a>
             ) : (
               <button type="button" class="install-link" disabled>
                 Install Shortcut
               </button>
-            )}
-            {href && !fileDownload && (
-              <a class="open-share" href={href} target="_blank" rel="noopener noreferrer" aria-label="Open shortcut share link in a new tab">Open in new tab</a>
             )}
           </div>
         </template>
@@ -363,9 +363,21 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
       dialog.showModal();
     });
 
-    // A click outside the dialog hits the dialog itself through its backdrop.
     dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+      // A click on the backdrop targets the dialog itself.
+      if (event.target === dialog) {
+        dialog.close();
+        return;
+      }
+
+      const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-shortcuts-url]");
+      const appUrl = link?.dataset.shortcutsUrl;
+      // iPadOS can report itself as a Mac when requesting desktop sites.
+      const supportsShortcuts = /Macintosh|iPhone|iPad|iPod/.test(navigator.userAgent);
+      if (!appUrl || !supportsShortcuts) return;
+
+      event.preventDefault();
+      window.location.assign(appUrl);
     });
 
     dialog.addEventListener("close", () => {
@@ -622,8 +634,7 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
     margin: 0;
   }
 
-  .dialog-close,
-  .open-share {
+  .dialog-close {
     display: grid;
     place-items: center;
     min-width: 44px;
@@ -636,8 +647,7 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
     cursor: pointer;
   }
 
-  .dialog-close:hover,
-  .open-share:hover {
+  .dialog-close:hover {
     border-color: var(--studio-violet);
     color: var(--accent-ice);
     background: var(--surface-raised);
@@ -777,15 +787,6 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
     border-color: var(--color-border);
     background: var(--surface-raised);
     color: var(--color-text-muted);
-  }
-
-  .open-share {
-    flex: 0 0 auto;
-    max-width: 40%;
-    padding: 0.5rem 0.65rem;
-    border-radius: 0.9rem;
-    font: 0.85rem/1.2 var(--font-heading);
-    text-align: center;
   }
 
   .visually-hidden {
