@@ -188,7 +188,6 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
         <i class="hex hex-left"></i><i class="hex hex-right"></i>
       </div>
       <div class="studio-lockup">
-        <p class="studio-brand">Asterium Labs</p>
         <h1>Shortcuts Studio</h1>
       </div>
       <p class="studio-description">
@@ -402,13 +401,6 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
     border-bottom: 1px solid color-mix(in srgb, var(--studio-violet) 60%, transparent);
   }
 
-  .studio-brand {
-    margin: 0;
-    color: var(--accent-ice);
-    font: clamp(1.85rem, 6.9vw, 4rem)/1 var(--font-heading);
-    letter-spacing: -0.02em;
-  }
-
   .studio h1,
   .studio h2,
   .studio h3 {
@@ -418,10 +410,10 @@ const thumb = (icon: string) => `/shortcuts/thumbs/${icon}.webp`;
   }
 
   .studio h1 {
-    margin-top: 0.4rem;
     color: var(--studio-violet);
-    font: clamp(0.88rem, 3vw, 1.6rem)/1.2 var(--font-display);
-    letter-spacing: 0.17em;
+    font: clamp(1.85rem, 7.4vw, 4rem)/1.08 var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .studio-description {
